@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        animation: bgShift 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgShift {
+        0% { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+        50% { background: linear-gradient(135deg, #ff6f91, #ffc3a0); }
+        100% { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        z-index: 10;
+    }
+
+    h1 {
+        color: #e6005c;
+        margin-bottom: 30px;
+        font-size: 2.2em;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        background: #e6005c;
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #ccc;
+        position: absolute;
+    }
+
+    .message {
+        font-size: 1.5em;
+        color: #e6005c;
+        margin-top: 20px;
+        display: none;
+    }
+
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        transform: rotate(45deg);
+        animation: float 6s infinite ease-in;
+        opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+        0% { bottom: -10%; }
+        100% { bottom: 110%; transform: translateX(50px) rotate(45deg); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Title added back -->
+    <h1 id="title">Will you be my Valentine? 💘</h1>
+
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 💔</button>
+
+    <div class="message" id="message">
+        I knew you would say yes<br>
+        love you so much Naina 💖<br>
+        Thank you and happy our month 💕
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const title = document.getElementById("title");
+
+    // Move NO button randomly
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // YES button action
+    yesBtn.addEventListener("click", () => {
+        message.style.display = "block";
+        title.style.display = "none";   // 🔹 hide title after YES
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+    });
+
+    // Create floating hearts
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDelay = Math.random() * 5 + "s";
+        heart.style.background = ["#ff4d6d", "#ff0000", "#ff6f91"][Math.floor(Math.random()*3)];
+        document.body.appendChild(heart);
+    }
+</script>
+
+</body>
+</html>
